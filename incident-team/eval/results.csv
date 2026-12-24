@@ -1,0 +1,11 @@
+id,system,events,timeline_issues,actions,action_issues,evidence,factors,gaps,drafts,stop_reason,llm_calls,tokens,seconds,error
+R1,team,9,0,2,0,4,2,1,1,approved,5,7586,7.74,
+R1,solo,9,0,2,0,3,2,1,1,single call,1,1738,3.67,
+R2,team,7,0,3,0,3,1,2,1,approved,5,6822,10.42,
+R2,solo,7,0,3,0,2,2,2,1,single call,1,1672,3.17,
+R3,team,6,0,3,0,3,1,2,1,approved,5,5611,11.39,
+R3,solo,6,0,2,0,2,2,1,1,single call,1,1413,3.3,
+R4,team,6,0,3,0,4,2,2,1,approved,5,6350,13.44,
+R4,solo,6,0,2,0,3,2,2,1,single call,1,1548,3.38,
+R5,team,6,0,3,0,3,1,2,1,approved,5,6093,12.8,
+R5,solo,6,0,3,0,2,2,2,1,single call,1,1460,3.19,

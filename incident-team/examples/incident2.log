@@ -1,0 +1,7 @@
+2026-12-19 02:00:00 cron: nightly backup job started on db-01
+2026-12-19 02:47:11 db-01: WARN disk usage 92% on /var
+2026-12-19 03:05:39 db-01: ERROR could not write WAL, no space left on device
+2026-12-19 03:05:41 orders-api: ERROR database is in read-only mode
+2026-12-19 03:21:00 support: first customer complaint about failed orders
+2026-12-19 03:40:15 dba: old backup files removed from /var
+2026-12-19 03:47:02 db-01: database accepts writes again

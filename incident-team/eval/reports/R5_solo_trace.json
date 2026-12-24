@@ -1,0 +1,107 @@
+{
+  "state": {
+    "solo": {
+      "timeline": {
+        "events": [
+          {
+            "time": "2026-12-01 10:15",
+            "source": "admin",
+            "description": "feature flag new_pricing enabled for 100% of users"
+          },
+          {
+            "time": "2026-12-01 10:17",
+            "source": "billing",
+            "description": "ERROR division by zero in price calculation"
+          },
+          {
+            "time": "2026-12-01 10:30",
+            "source": "support",
+            "description": "users report wrong total 0.00 in cart"
+          },
+          {
+            "time": "2026-12-01 10:52",
+            "source": "developer",
+            "description": "flag new_pricing disabled"
+          },
+          {
+            "time": "2026-12-01 10:55",
+            "source": "billing",
+            "description": "errors stopped"
+          },
+          {
+            "time": "2026-12-01 11:30",
+            "source": "finance",
+            "description": "143 orders with zero total found"
+          }
+        ]
+      },
+      "root_cause": {
+        "root_cause": "Помилка ділення на нуль у службі billing під час розрахунку ціни через активований прапорець new_pricing.",
+        "contributing_factors": [
+          "Відсутність валідації вхідних даних для розрахунку цін",
+          "Поступове розгортання прапорця не було використане для раннього виявлення проблеми"
+        ],
+        "evidence": [
+          "2026-12-01 10:17 billing: ERROR division by zero in price calculation",
+          "2026-12-01 11:30 finance: 143 orders with zero total found"
+        ],
+        "confidence": "high"
+      },
+      "impact": {
+        "severity": "SEV2",
+        "affected_services": [
+          "billing"
+        ],
+        "user_impact": "Користувачі бачили неправильну загальну суму 0.00 в кошику та оформили 143 замовлення з нульовою вартістю протягом 37 хвилин.",
+        "detection_gaps": [
+          "Відсутність автоматичного сповіщення про помилки ділення на нуль у службі billing",
+          "Затримка у виявленні проблеми через скарги користувачів замість моніторингу"
+        ]
+      },
+      "postmortem": {
+        "title": "Інцидент з нульовою вартістю замовлень через помилку в новому ціноутворенні",
+        "summary": "Увімкнення прапорця new_pricing на 100% користувачів призвело до помилки ділення на нуль у службі billing. Це спричинило відображення нульової вартості в кошику та створення 143 замовлень з нульовою сумою. Проблема була вирішена вимкненням прапорця через 37 хвилин після його активації. Команда провела аналіз та запланувала заходи для запобігання подібним інцидентам.",
+        "lessons": [
+          "Необхідно використовувати поетапне розгортання прапорців (canary releases) для перевірки ціноутворення.",
+          "Потрібно додати валідацію вхідних даних для запобігання діленню на нуль у коді розрахунку цін."
+        ],
+        "actions": [
+          {
+            "action": "Додати валідацію на нульові значення в модуль розрахунку цін служби billing",
+            "owner": "Розробник billing",
+            "due": "3 дні",
+            "priority": "P1"
+          },
+          {
+            "action": "Налаштувати автоматичні сповіщення про помилки ділення на нуль",
+            "owner": "Інженер моніторингу",
+            "due": "5 днів",
+            "priority": "P2"
+          },
+          {
+            "action": "Розробити скрипт для коригування та аудиту 143 замовлень з нульовою сумою",
+            "owner": "Фінансовий інженер",
+            "due": "2 дні",
+            "priority": "P1"
+          }
+        ]
+      }
+    }
+  },
+  "trace": [
+    {
+      "t": 3.19,
+      "author": "solo",
+      "node": "solo@1",
+      "route": null,
+      "text": "{\n  \"timeline\": {\n    \"events\": [\n      {\n        \"time\": \"2026-12-01 10:15\",\n        \"source\": \"admin\",\n        \"description\": \"feature flag new_pricing enabled for 100% of users\"\n      },\n      {\n        \"time\": \"2026-12-01 10:17\",\n        \"source\": \"billing\",\n        \"description\": \"ERROR division by zero in price calculation\"\n      },\n      {\n        \"time\": \"2026-12-01 10:30\",\n        \"source"
+    }
+  ],
+  "llm_calls": {
+    "solo": 1
+  },
+  "tokens": {
+    "solo": 1460
+  },
+  "seconds": 3.19
+}

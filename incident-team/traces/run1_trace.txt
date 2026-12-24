@@ -1,0 +1,13 @@
+   t, с  author               node                     route
+   0.01  incident_team        intake@1                 ok
+   1.98  timeline_builder     timeline_builder@1       -
+   1.98  incident_team        timeline_check@1         ok
+    3.4  impact_analyst       impact_analyst@1         -
+   4.33  root_cause_analyst   root_cause_analyst@1     -
+   4.33  incident_team        analysis@1               -
+   6.72  postmortem_writer    postmortem_writer@1      -
+   6.72  incident_team        action_check@1           ok
+   7.33  reviewer             reviewer@1               -
+   7.33  incident_team        gate@1                   publish
+   7.33  incident_team        publish@1                -
+[team] LLM calls: {'timeline_builder': 1, 'impact_analyst': 1, 'root_cause_analyst': 1, 'postmortem_writer': 1, 'reviewer': 1}, tokens: 7528, time: 7.33 s

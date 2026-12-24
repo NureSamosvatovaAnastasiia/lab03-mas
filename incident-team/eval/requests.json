@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "request": "2026-12-18 09:00:12 ci: deploy of payments-api v4.1 started\n2026-12-18 09:04:40 ci: deploy of payments-api v4.1 finished\n2026-12-18 09:09:03 payments-api: WARN db connection pool usage 90%\n2026-12-18 09:12:45 payments-api: ERROR timeout acquiring db connection\n2026-12-18 09:15:00 monitoring: ALERT checkout 5xx rate 37%\n2026-12-18 09:18:30 on-call: incident acknowledged, investigating\n2026-12-18 09:31:10 on-call: rollback to v4.0 started\n2026-12-18 09:36:55 payments-api: db connection pool usage 35%\n2026-12-18 09:40:00 monitoring: 5xx rate back to 0.2%"
+  },
+  {
+    "id": "R2",
+    "request": "2026-12-19 02:00:00 cron: nightly backup job started on db-01\n2026-12-19 02:47:11 db-01: WARN disk usage 92% on /var\n2026-12-19 03:05:39 db-01: ERROR could not write WAL, no space left on device\n2026-12-19 03:05:41 orders-api: ERROR database is in read-only mode\n2026-12-19 03:21:00 support: first customer complaint about failed orders\n2026-12-19 03:40:15 dba: old backup files removed from /var\n2026-12-19 03:47:02 db-01: database accepts writes again"
+  },
+  {
+    "id": "R3",
+    "request": "2026-12-10 11:00 auth: TLS certificate for auth.example.com expires today\n2026-12-10 12:00 auth: ERROR certificate has expired\n2026-12-10 12:06 mobile-app: login failures spike to 100%\n2026-12-10 12:25 on-call: new certificate requested manually\n2026-12-10 13:10 auth: certificate installed, service reloaded\n2026-12-10 13:12 mobile-app: logins succeed"
+  },
+  {
+    "id": "R4",
+    "request": "2026-12-05 18:00 marketing: push campaign sent to 500000 users\n2026-12-05 18:02 gateway: requests 12x above baseline\n2026-12-05 18:03 catalog-api: WARN CPU 98%, autoscaler at max replicas 4\n2026-12-05 18:05 catalog-api: ERROR 503 Service Unavailable\n2026-12-05 18:19 on-call: max replicas raised to 16\n2026-12-05 18:24 catalog-api: latency normal"
+  },
+  {
+    "id": "R5",
+    "request": "2026-12-01 10:15 admin: feature flag new_pricing enabled for 100% of users\n2026-12-01 10:17 billing: ERROR division by zero in price calculation\n2026-12-01 10:30 support: users report wrong total 0.00 in cart\n2026-12-01 10:52 developer: flag new_pricing disabled\n2026-12-01 10:55 billing: errors stopped\n2026-12-01 11:30 finance: 143 orders with zero total found"
+  }
+]
